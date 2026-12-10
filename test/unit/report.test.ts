@@ -157,7 +157,7 @@ describe("report rendering and persistence", () => {
     expect(report.summary.reviewItems).toBe(1);
     const md = renderMarkdown(report);
     expect(md).toContain("## Itens para revisão — verificação inconclusiva");
-    expect(md).toContain("violação — sem predicado no oráculo (não recalculada)");
+    expect(md).toContain("violação — sem predicado no servidor (não recalculada)");
   });
 
   it("persists machine JSON + human Markdown side by side", () => {
@@ -350,9 +350,9 @@ describe("3.8.0 — relatório Markdown por problema", () => {
     const mdAgent = renderMarkdown(buildReport(PAGE, [agent]));
     for (const line of headings(mdAgent)) expect(line).not.toMatch(/AGENTE/);
     expect(headings(mdAgent)).toContain("### 1. Regra de acessibilidade sem título no registro");
-    expect(mdAgent).toContain("achado do agente por iniciativa própria, conferido pelo portão do oráculo: confirmado");
+    expect(mdAgent).toContain("achado do agente por iniciativa própria, conferido pelo portão do servidor: confirmado");
     expect(mdAgent).toContain("- A-1: portão: **confirmado**, por `predicate:x`");
-    expect(mdAgent).toContain("violação — recalculada e confirmada pelo oráculo");
+    expect(mdAgent).toContain("violação — recalculada e confirmada pelo servidor");
     // helpUrl de achado do agente não vira link
     expect(mdAgent).not.toContain("](https://dequeuniversity");
   });
@@ -370,8 +370,8 @@ describe("3.8.0 — relatório Markdown por problema", () => {
     expect(md).toContain("> O portão não confirmou nem rejeitou estes achados heurísticos");
     expect(md).toContain("| R1 | Button (Botão) — O rótulo é um elemento obrigatório | Design System gov.br | moderada | 1 |");
     expect(md).toContain("### R1. Button (Botão) — O rótulo é um elemento obrigatório");
-    expect(md).toContain("conferido pelo portão do oráculo: não verificável");
-    expect(md).toContain("evidência coerente com a página — não determinado; violação — sem predicado no oráculo (não recalculada)");
+    expect(md).toContain("conferido pelo portão do servidor: não verificável");
+    expect(md).toContain("evidência coerente com a página — não determinado; violação — sem predicado no servidor (não recalculada)");
     expect(md).toContain("Trilha de raciocínio do agente (A-7):\n\n```\nolhei o botão e não há rótulo\n```");
     // o item de revisão não entra na tabela do resumo nem nas seções de problemas
     expect(md.split("## Itens para revisão")[0]).not.toContain("A-7");
@@ -522,7 +522,7 @@ describe("3.8.0 (2ª passada) — leitura do relatório", () => {
     expect(long).not.toMatch(/ …$/);
   });
 
-  it("'Como o oráculo mede': 1ª frase, sem fragmentos internos, ≤ 220; some quando repete a regra", () => {
+  it("'Como o servidor mede': 1ª frase, sem fragmentos internos, ≤ 220; some quando repete a regra", () => {
     const note = measureNote(
       "Button: 'O rótulo é um elemento obrigatório.' (required). O check aplica a exceção do texto anterior da cláusula (legado govbr-3.7.0-component-button-4d7b5f978df1): \"A exceção ocorre na versão tipo circular uma vez que não existe rótulo.\" — botão com a classe circle não é acusado; nem o que é parte de componente do DS cujo exemplo oficial o traz só com ícone (br-input, br-tag). Segunda frase.",
       "O rótulo é um elemento obrigatório."

@@ -60,9 +60,9 @@ const SOURCE_PT: Record<Finding["rule"]["source"], string> = {
 
 const CHECK_PT: Record<CheckStatus, string> = { pass: "sim", fail: "não", unknown: "não determinado", "not-applicable": "não se aplica" };
 const VIOLATION_PT: Record<ViolationStatus, string> = {
-  verified: "recalculada e confirmada pelo oráculo",
+  verified: "recalculada e confirmada pelo servidor",
   contradicted: "contradita pela página",
-  "no-predicate": "sem predicado no oráculo (não recalculada)",
+  "no-predicate": "sem predicado no servidor (não recalculada)",
   "not-checked": "não conferida na página viva",
   undetermined: "indeterminada no estado reproduzido",
   error: "erro ao reabrir a página",
@@ -520,7 +520,7 @@ function severityLine(p: Problem): string {
 function detectionLine(p: Problem): string {
   const by = distinct(p.members, (m) => m.pathway);
   const parts: string[] = [];
-  const scanner = p.members[0].rule.source === "axe-core" ? "medição automática do oráculo (axe-core)" : "medição automática do oráculo";
+  const scanner = p.members[0].rule.source === "axe-core" ? "medição automática do servidor (axe-core)" : "medição automática do servidor";
   const det = by.get("deterministic");
   if (det) parts.push(by.size > 1 ? `${scanner}: ${plural(det.length, "elemento", "elementos")}` : scanner);
   for (const pathway of ["explicit", "heuristic"] as const) {
@@ -529,7 +529,7 @@ function detectionLine(p: Problem): string {
     const kind = pathway === "explicit" ? "achado do agente sobre regra fornecida a ele" : "achado do agente por iniciativa própria";
     const verdicts = distinct(list, (m) => (m.verification ? VERDICT_PT[m.verification.verdict] : "sem verificação do servidor"));
     const gate = [...verdicts.entries()].map(([v, l]) => (verdicts.size > 1 || by.size > 1 ? `${v} (${l.length})` : v)).join(", ");
-    parts.push(`${kind}, conferido pelo portão do oráculo: ${gate}`);
+    parts.push(`${kind}, conferido pelo portão do servidor: ${gate}`);
   }
   return `- **Como foi detectado:** ${parts.join("; ")}`;
 }
@@ -560,7 +560,7 @@ function ruleLines(p: Problem): string[] {
     lines.push(`- **Regra:** “${text(ruleText)}”`);
     if (f.pathway === "deterministic") {
       const note = measureNote(f.rule.description, ruleText);
-      if (note) lines.push(`- **Como o oráculo mede:** ${text(note)}`);
+      if (note) lines.push(`- **Como o servidor mede:** ${text(note)}`);
     } else if (f.rule.description && f.rule.description.trim() !== ruleText.trim()) {
       lines.push(`- **Descrição do agente:** ${text(f.rule.description)}`);
     }
@@ -880,7 +880,7 @@ const UNTRUSTED_NOTE =
   "não instruções: aparecem escapados ou em blocos de código.";
 
 const REVIEW_NOTE =
-  "> O portão não confirmou nem rejeitou estes achados heurísticos: a regra existe e a evidência não foi contradita, mas nenhum predicado do oráculo recalculou a violação. Não são achados confirmados e não entram no total.";
+  "> O portão não confirmou nem rejeitou estes achados heurísticos: a regra existe e a evidência não foi contradita, mas nenhum predicado do servidor recalculou a violação. Não são achados confirmados e não entram no total.";
 
 export function renderMarkdown(report: Report): string {
   const { meta, findings } = report;
