@@ -220,7 +220,7 @@ export function buildReport(url: string, findings: Finding[], notes?: string, re
       generatedAt: new Date().toISOString(),
       tool: "govbr-ds-validator",
       disclaimer:
-        "Primeira triagem para revisão humana; não substitui a avaliação de conformidade por especialista (salomon2025).",
+        "Primeira triagem para revisão humana; não substitui a avaliação de conformidade por especialista.",
     },
     summary: { ...summarize(findings), reviewItems: reviewItems.length },
     findings,

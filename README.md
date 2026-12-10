@@ -83,6 +83,10 @@ processo stdio sai com código 2 e uma linha no stderr com o valor recebido e a 
 ausente continua `full`. O perfil efetivo aparece no `serverInfo` do `initialize`
 (`description: "toolProfile=<perfil>"`); o `tools/list` de todos os perfis fica igual.
 
+## 3.8.1 — aviso do relatório sem chave de citação (só texto)
+
+O aviso no topo do relatório do `save_report` terminava com a chave bibliográfica `(salomon2025)`, de uma fonte que saiu do texto da tese. A chave foi retirada; a frase fica igual no resto. Nenhuma ferramenta, verificação ou dado muda; a versão medida continua a 3.7.12.
+
 ## 3.8.0 — relatório Markdown legível (só renderização)
 
 Muda **só** o `.md` que o `save_report` grava (`renderMarkdown`, agora em `src/report/markdown.ts`). O `.json` do
